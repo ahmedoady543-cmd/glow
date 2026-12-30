@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Glow | عطور ومنتجات عناية أصلية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,7 +33,7 @@
     body[data-accent="berry"] { --accent: #b85d79; --accent-hover: #9e4763; }
     body[data-accent="gold"] { --accent: #c4a47c; --accent-hover: #ae8d65; }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
       width: 100%;
       overflow-x: hidden;
@@ -51,427 +51,298 @@
 
     /* Intro Preloader */
     #preloader {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
+      position: fixed; inset: 0; z-index: 999;
       background: #0d0d0f;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      transition: transform 0.9s var(--ease-lux), opacity 0.6s ease;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+      transition: transform 0.85s var(--ease-lux), opacity 0.55s ease;
     }
-    #preloader.done {
-      transform: translateY(-100%);
-      opacity: 0;
-      pointer-events: none;
-    }
+    #preloader.done { transform: translateY(-100%); opacity: 0; pointer-events: none; }
     .loader-logo {
       font-family: "Cormorant Garamond", serif;
-      font-size: clamp(3rem, 7vw, 4.8rem);
-      letter-spacing: 0.18em;
-      color: var(--accent);
-      animation: logoPulse 1.4s var(--ease-lux) forwards;
+      font-size: clamp(3rem, 7vw, 4.6rem);
+      letter-spacing: 0.18em; color: var(--accent);
+      animation: logoPulse 1.2s var(--ease-lux) forwards;
     }
-    .loader-line {
-      width: 160px;
-      height: 2px;
-      background: rgba(255, 255, 255, 0.15);
-      overflow: hidden;
-      position: relative;
-    }
+    .loader-line { width: 150px; height: 2px; background: rgba(255, 255, 255, 0.15); overflow: hidden; position: relative; }
     .loader-line::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: var(--accent);
-      transform-origin: right;
-      animation: loadBar 1.15s var(--ease-lux) forwards;
+      content: ""; position: absolute; inset: 0; background: var(--accent);
+      transform-origin: right; animation: loadBar 1s var(--ease-lux) forwards;
     }
     @keyframes logoPulse {
-      from { opacity: 0; transform: translateY(18px) scale(0.95); letter-spacing: 0.35em; }
-      to { opacity: 1; transform: translateY(0) scale(1); letter-spacing: 0.14em; }
+      from { opacity: 0; transform: translateY(16px); letter-spacing: 0.32em; }
+      to { opacity: 1; transform: translateY(0); letter-spacing: 0.14em; }
     }
-    @keyframes loadBar {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
-    }
+    @keyframes loadBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-    /* Scroll Progress Bar */
+    /* Top Announcement & Scroll Bar */
+    .announce {
+      position: fixed; top: 0; left: 0; right: 0; height: 28px; z-index: 120;
+      background: #121215; color: #f4f4f6;
+      font-size: 0.76rem; display: flex; align-items: center; justify-content: center; gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .announce span { color: var(--accent); }
     #scrollProgress {
-      position: fixed;
-      top: 0;
-      right: 0;
-      height: 3px;
-      width: 0%;
-      background: var(--accent);
-      z-index: 150;
-      transition: width 0.08s linear;
+      position: fixed; top: 28px; right: 0; height: 2.5px; width: 0%;
+      background: var(--accent); z-index: 150;
     }
 
     /* Centered Header */
     .header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      height: 76px;
-      padding: 0 28px;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
+      position: fixed; top: 28px; left: 0; right: 0; z-index: 100;
+      height: 70px; padding: 0 24px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
       border-bottom: 1px solid transparent;
       transition: background var(--transition), border-color var(--transition), backdrop-filter var(--transition), height var(--transition);
     }
     .header.scrolled, .header.solid {
-      height: 68px;
-      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      height: 64px;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
       backdrop-filter: blur(14px);
       border-color: var(--border);
     }
-    .nav-links { display: flex; gap: 22px; align-items: center; justify-self: start; }
+    .nav-links { display: flex; gap: 20px; align-items: center; justify-self: start; }
     .nav-links button {
-      position: relative;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: #fff;
-      padding-bottom: 4px;
+      position: relative; font-size: 0.9rem; font-weight: 500;
+      color: #fff; padding-bottom: 4px;
       text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
-      opacity: 0.92;
-      transition: color var(--transition), opacity var(--transition);
+      transition: color var(--transition);
     }
     .nav-links button::after {
-      content: "";
-      position: absolute;
-      bottom: 0; right: 0; left: 0;
-      height: 1.5px;
-      background: var(--accent);
-      transform: scaleX(0);
-      transform-origin: center;
-      transition: transform 0.3s var(--ease-lux);
+      content: ""; position: absolute; bottom: 0; right: 0; left: 0; height: 1.5px;
+      background: var(--accent); transform: scaleX(0); transition: transform 0.3s var(--ease-lux);
     }
     .nav-links button:hover::after, .nav-links button.active::after { transform: scaleX(1); }
-    .header.scrolled .nav-links button, .header.solid .nav-links button {
-      color: var(--text);
-      text-shadow: none;
-    }
-    .nav-links button:hover, .nav-links button.active { color: var(--accent); opacity: 1; }
+    .header.scrolled .nav-links button, .header.solid .nav-links button { color: var(--text); text-shadow: none; }
+    .nav-links button:hover, .nav-links button.active { color: var(--accent); }
 
     .logo {
       justify-self: center;
       font-family: "Cormorant Garamond", serif;
-      font-size: 2.35rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.25);
-      transition: transform 0.35s var(--ease-lux), letter-spacing 0.35s var(--ease-lux);
+      font-size: 2.25rem; font-weight: 700; letter-spacing: 0.1em;
+      color: var(--accent); text-shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
     }
-    .logo:hover { transform: scale(1.06); letter-spacing: 0.14em; }
 
-    .header-actions { display: flex; gap: 10px; align-items: center; justify-self: end; }
+    .header-actions { display: flex; gap: 8px; align-items: center; justify-self: end; }
     .icon-btn {
-      position: relative;
-      width: 40px; height: 40px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      position: relative; width: 38px; height: 38px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
       border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(13, 13, 15, 0.35);
-      color: #fff;
-      font-size: 0.98rem;
-      transition: transform 0.25s var(--ease-lux), border-color var(--transition), color var(--transition), background var(--transition);
+      background: rgba(13, 13, 15, 0.35); color: #fff; font-size: 0.95rem;
+      transition: transform 0.2s var(--ease-lux), border-color var(--transition), color var(--transition), background var(--transition);
     }
-    .header.scrolled .icon-btn, .header.solid .icon-btn {
-      border-color: var(--border);
-      background: var(--surface);
-      color: var(--text);
-    }
-    .icon-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px) scale(1.05); }
+    .header.scrolled .icon-btn, .header.solid .icon-btn { border-color: var(--border); background: var(--surface); color: var(--text); }
     .icon-btn:active { transform: scale(0.92); }
     .badge {
-      position: absolute; top: -4px; left: -4px;
-      min-width: 19px; height: 19px; padding: 0 5px;
-      border-radius: 999px;
-      background: var(--accent); color: #fff;
-      font-size: 0.72rem; font-weight: 600;
-      display: flex; align-items: center; justify-content: center;
-      transition: transform 0.3s var(--ease-lux);
+      position: absolute; top: -4px; left: -4px; min-width: 18px; height: 18px; padding: 0 4px;
+      border-radius: 999px; background: var(--accent); color: #fff;
+      font-size: 0.7rem; font-weight: 600; display: flex; align-items: center; justify-content: center;
     }
-    .badge.bump { animation: badgeBump 0.45s var(--ease-lux); }
-    @keyframes badgeBump {
-      0% { transform: scale(1); }
-      40% { transform: scale(1.45); }
-      100% { transform: scale(1); }
-    }
+    .badge.bump { animation: badgeBump 0.4s var(--ease-lux); }
+    @keyframes badgeBump { 0%{transform:scale(1)} 40%{transform:scale(1.4)} 100%{transform:scale(1)} }
 
-    /* Views with smooth enter */
+    /* Views */
     .view { display: none; min-height: 100vh; }
-    .view.active {
-      display: block;
-      animation: viewEnter 0.55s var(--ease-lux);
-    }
-    @keyframes viewEnter {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .container { max-width: 1280px; margin: 0 auto; padding: 108px 28px 72px; }
+    .view.active { display: block; animation: viewEnter 0.45s var(--ease-lux); }
+    @keyframes viewEnter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .container { max-width: 1280px; margin: 0 auto; padding: 118px 20px 96px; }
 
     /* Split Hero */
     .split-hero {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      height: 100vh;
-      min-height: 620px;
-      overflow: hidden;
+      display: grid; grid-template-columns: 1fr 1fr;
+      height: 100vh; min-height: 600px; overflow: hidden; padding-top: 28px;
     }
     .hero-panel {
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 72px 28px;
-      background: #141416;
-      transition: transform 0.7s var(--ease-lux);
+      position: relative; overflow: hidden;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 72px 24px; background: #141416;
     }
     .hero-panel:first-child { border-left: 1px solid rgba(255, 255, 255, 0.14); }
-    .hero-panel video {
-      position: absolute;
-      inset: 0;
-      transition: transform 1.1s var(--ease-lux), filter 0.6s ease;
-    }
-    .hero-panel:hover video { transform: scale(1.06); filter: brightness(1.08); }
+    .hero-panel video { position: absolute; inset: 0; transition: transform 1s var(--ease-lux); }
     .hero-scrim {
       position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.76), rgba(0, 0, 0, 0.1) 58%);
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.76), rgba(0, 0, 0, 0.12) 58%);
       pointer-events: none;
     }
     .hero-content {
       position: relative; z-index: 2; text-align: center; color: #fff;
-      transform: translateY(14px);
-      opacity: 0;
-      animation: heroTextUp 1s var(--ease-lux) 0.55s forwards;
+      opacity: 0; transform: translateY(14px);
+      animation: heroTextUp 0.9s var(--ease-lux) 0.45s forwards;
     }
-    .hero-panel:nth-child(2) .hero-content { animation-delay: 0.72s; }
-    @keyframes heroTextUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .hero-content h2 {
-      font-size: clamp(1.9rem, 3vw, 2.5rem);
-      font-weight: 400;
-      margin-bottom: 16px;
-      transition: transform 0.4s var(--ease-lux);
-    }
-    .hero-panel:hover .hero-content h2 { transform: translateY(-4px); }
-
+    .hero-panel:nth-child(2) .hero-content { animation-delay: 0.6s; }
+    @keyframes heroTextUp { to { opacity: 1; transform: translateY(0); } }
+    .hero-content h2 { font-size: clamp(1.85rem, 3vw, 2.4rem); font-weight: 400; margin-bottom: 14px; }
     .btn-outline {
-      position: relative;
-      overflow: hidden;
       display: inline-flex; align-items: center; justify-content: center;
-      padding: 11px 30px;
-      border: 1px solid rgba(255, 255, 255, 0.82);
-      color: #fff; font-size: 0.9rem;
-      transition: border-color 0.3s ease, transform 0.25s var(--ease-lux);
+      padding: 11px 28px; border: 1px solid rgba(255, 255, 255, 0.85);
+      color: #fff; font-size: 0.9rem; transition: background 0.25s ease, border-color 0.25s ease;
     }
-    .btn-outline::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: var(--accent);
-      transform: translateY(100%);
-      transition: transform 0.35s var(--ease-lux);
-      z-index: -1;
-    }
-    .btn-outline:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .btn-outline:hover::before { transform: translateY(0); }
+    .btn-outline:hover, .btn-outline:active { background: var(--accent); border-color: var(--accent); }
 
-    /* Section & Filters */
-    .section-head {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 24px; gap: 16px; flex-wrap: wrap;
-    }
-    .section-head h1, .section-head h2 { font-size: 1.55rem; font-weight: 500; }
-    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    /* Filters & Grid */
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; gap: 14px; flex-wrap: wrap; }
+    .section-head h1, .section-head h2 { font-size: 1.45rem; font-weight: 500; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; width: 100%; }
     .search-input {
-      padding: 9px 14px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 0.88rem;
-      min-width: 200px;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      padding: 10px 14px; border: 1px solid var(--border); background: var(--surface);
+      font-size: 16px; flex: 1; min-width: 190px;
     }
-    .search-input:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
-    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
     .chip {
-      padding: 8px 16px; border-radius: 999px;
+      padding: 8px 15px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--surface);
-      font-size: 0.86rem;
-      transition: all 0.25s var(--ease-lux);
+      font-size: 0.85rem; transition: all 0.2s ease;
     }
-    .chip:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .chip.active { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .chip.active, .chip:hover { border-color: var(--accent); background: var(--accent); color: #fff; }
     .chip:active { transform: scale(0.95); }
 
-    /* Product Cards with 3D Tilt & Reveal */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 22px; perspective: 1200px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+    @media (min-width: 720px) { .grid { grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 22px; } }
+
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transform-style: preserve-3d;
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.65s var(--ease-lux), transform 0.5s var(--ease-lux), border-color 0.3s ease, box-shadow 0.4s var(--ease-lux);
+      background: var(--surface); border: 1px solid var(--border);
+      overflow: hidden; display: flex; flex-direction: column;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.55s var(--ease-lux), transform 0.35s var(--ease-lux), border-color 0.25s ease;
     }
     .card.reveal { opacity: 1; transform: translateY(0); }
-    .card:hover {
-      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
-    }
-    body[data-theme="dark"] .card:hover { box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45); }
+    .card:active { transform: scale(0.985); }
     .card-media { aspect-ratio: 4 / 5; background: #1c1c20; overflow: hidden; cursor: pointer; position: relative; }
-    .card-media img { transition: transform 0.75s var(--ease-lux); }
-    .card:hover .card-media img { transform: scale(1.07); }
-    .card-body { padding: 15px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-    .brand { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
-    .title { font-size: 0.96rem; font-weight: 500; cursor: pointer; transition: color 0.25s ease; }
-    .title:hover { color: var(--accent); }
-    .meta { font-size: 0.78rem; color: var(--muted); }
-    .price { font-size: 0.95rem; color: var(--accent); font-weight: 600; margin-top: auto; padding-top: 8px; }
+    .card-media img { transition: transform 0.6s var(--ease-lux); }
+    .wish-btn {
+      position: absolute; top: 8px; left: 8px; width: 32px; height: 32px;
+      border-radius: 50%; background: rgba(13, 13, 15, 0.55); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 0.95rem;
+      backdrop-filter: blur(6px); transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .wish-btn.active { background: var(--accent); color: #fff; }
+    .wish-btn:active { transform: scale(0.86); }
+
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .brand { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .title { font-size: 0.9rem; font-weight: 500; cursor: pointer; line-height: 1.35; }
+    .meta { font-size: 0.74rem; color: var(--muted); }
+    .price { font-size: 0.92rem; color: var(--accent); font-weight: 600; margin-top: auto; padding-top: 6px; }
 
     .btn-primary {
-      position: relative;
-      overflow: hidden;
-      width: 100%; padding: 11px 16px;
-      background: var(--accent); color: #fff;
-      font-size: 0.9rem; font-weight: 500;
-      transition: background 0.25s ease, transform 0.2s var(--ease-lux);
+      width: 100%; padding: 11px 14px; background: var(--accent); color: #fff;
+      font-size: 0.88rem; font-weight: 500; transition: background 0.2s ease, transform 0.15s ease;
     }
-    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-primary:hover { background: var(--accent-hover); }
     .btn-primary:active { transform: scale(0.97); }
     .btn-secondary {
-      width: 100%; padding: 10px 14px;
-      border: 1px solid var(--border); background: var(--surface);
-      font-size: 0.88rem;
-      transition: border-color 0.25s ease, color 0.25s ease, transform 0.2s var(--ease-lux);
+      width: 100%; padding: 11px 14px; border: 1px solid var(--border); background: var(--surface);
+      font-size: 0.88rem; transition: border-color 0.2s ease, color 0.2s ease;
     }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-    .btn-secondary:active { transform: scale(0.97); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
 
     /* Product Detail */
-    .product-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .product-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
     .product-photo { aspect-ratio: 4 / 5; background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
-    .product-photo img { transition: transform 0.8s var(--ease-lux); }
-    .product-photo:hover img { transform: scale(1.05); }
-    .product-info { display: flex; flex-direction: column; gap: 14px; padding-top: 8px; }
+    .product-info { display: flex; flex-direction: column; gap: 14px; }
     .product-info p { color: var(--muted); line-height: 1.8; }
 
-    /* Admin & Forms */
-    .panel {
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 24px; display: flex; flex-direction: column; gap: 14px;
-    }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    /* Forms */
+    .panel { background: var(--surface); border: 1px solid var(--border); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field label { font-size: 0.84rem; color: var(--muted); }
     .field input, .field select, .field textarea {
-      padding: 10px 12px; border: 1px solid var(--border);
-      background: var(--bg); font-size: 0.92rem;
-      transition: border-color 0.25s ease;
+      padding: 11px 12px; border: 1px solid var(--border); background: var(--bg);
+      font-size: 16px;
     }
-    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
     .preview-box { width: 110px; height: 130px; border: 1px solid var(--border); overflow: hidden; background: var(--bg); }
 
     /* Drawers */
     .backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(4px);
-      z-index: 190; opacity: 0; pointer-events: none;
-      transition: opacity 0.35s ease;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.48); backdrop-filter: blur(4px);
+      z-index: 190; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
     }
     .backdrop.open { opacity: 1; pointer-events: auto; }
     .drawer {
-      position: fixed; top: 0; left: 0; bottom: 0;
-      width: min(410px, 94vw);
-      background: var(--bg); border-right: 1px solid var(--border);
-      z-index: 200; transform: translateX(-100%);
-      transition: transform 0.45s var(--ease-lux);
+      position: fixed; top: 0; left: 0; bottom: 0; width: min(410px, 94vw);
+      background: var(--bg); border-right: 1px solid var(--border); z-index: 200;
+      transform: translateX(-100%); transition: transform 0.4s var(--ease-lux);
       display: flex; flex-direction: column;
     }
     .drawer.open { transform: translateX(0); }
-    .drawer-head {
-      padding: 20px 22px; border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .drawer-body { padding: 20px 22px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 16px; }
-    .cart-item {
-      display: grid; grid-template-columns: 64px 1fr auto; gap: 12px;
-      align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border);
-      animation: viewEnter 0.3s var(--ease-lux);
-    }
-    .cart-item img { width: 64px; height: 78px; }
+    .drawer-head { padding: 18px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .drawer-body { padding: 18px 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+    .cart-item { display: grid; grid-template-columns: 62px 1fr auto; gap: 12px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .cart-item img { width: 62px; height: 76px; }
     .qty { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
-    .qty button { width: 24px; height: 24px; border: 1px solid var(--border); transition: border-color 0.2s ease; }
-    .qty button:hover { border-color: var(--accent); color: var(--accent); }
+    .qty button { width: 30px; height: 30px; border: 1px solid var(--border); font-size: 1rem; }
+
+    /* Mobile Bottom Navigation */
+    .mobile-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 130;
+      background: color-mix(in srgb, var(--bg) 95%, transparent);
+      backdrop-filter: blur(14px); border-top: 1px solid var(--border);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .mobile-nav button {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 0.72rem; color: var(--muted); position: relative;
+    }
+    .mobile-nav button.active { color: var(--accent); font-weight: 600; }
+    .mobile-nav .m-icon { font-size: 1.15rem; }
+
+    #toTop {
+      position: fixed; bottom: 78px; left: 16px; width: 40px; height: 40px; border-radius: 50%;
+      background: var(--accent); color: #fff; z-index: 110;
+      display: none; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+    #toTop.show { display: flex; }
 
     .toast {
-      position: fixed; bottom: 26px; left: 50%;
-      transform: translate(-50%, 24px);
-      opacity: 0; pointer-events: none;
-      background: #18181b; color: #fff;
-      padding: 11px 22px; border-radius: 999px;
-      font-size: 0.88rem; z-index: 300;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      transition: opacity 0.3s ease, transform 0.4s var(--ease-lux);
+      position: fixed; bottom: 84px; left: 50%; transform: translate(-50%, 16px);
+      opacity: 0; pointer-events: none; background: #18181b; color: #fff;
+      padding: 10px 20px; border-radius: 999px; font-size: 0.86rem; z-index: 300;
+      transition: opacity 0.25s ease, transform 0.35s var(--ease-lux);
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 28px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.9;
+      border-top: 1px solid var(--border); padding: 34px 20px 104px;
+      text-align: center; color: var(--muted); font-size: 0.86rem; line-height: 1.9;
     }
     footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
 
+    @media (hover: hover) and (pointer: fine) {
+      .hero-panel:hover video { transform: scale(1.05); }
+      .card:hover .card-media img { transform: scale(1.06); }
+      .card:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); transform: translateY(-4px); }
+    }
+
     @media (max-width: 900px) {
       .nav-links { display: none; }
+      .mobile-nav { display: grid; }
       .header { grid-template-columns: 1fr auto; }
-      .logo { justify-self: start; }
+      .logo { justify-self: start; font-size: 2rem; }
       .split-hero { grid-template-columns: 1fr; height: auto; }
-      .hero-panel { height: 52vh; min-height: 360px; }
+      .hero-panel { height: 48vh; min-height: 320px; }
       .hero-panel:first-child { border-left: none; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
       .product-layout, .form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body data-theme="light" data-accent="rose">
-  <!-- Intro Preloader -->
-  <div id="preloader">
-    <div class="loader-logo">Glow</div>
-    <div class="loader-line"></div>
-  </div>
+  <div id="preloader"><div class="loader-logo">Glow</div><div class="loader-line"></div></div>
 
-  <!-- Scroll Progress -->
+  <div class="announce">منتجات أصلية 100% <span>·</span> توصيل لكل محافظات العراق <span>·</span> بغداد - السيدية</div>
   <div id="scrollProgress"></div>
 
   <header class="header" id="header">
     <nav class="nav-links">
       <button data-nav="home" class="active" onclick="navigate('home')">الرئيسية</button>
       <button data-nav="shop" onclick="navigate('shop')">المتجر</button>
+      <button data-nav="wishlist" onclick="navigate('wishlist')">المفضلة</button>
       <button data-nav="checkout" onclick="navigate('checkout')">إتمام الطلب</button>
     </nav>
     <button class="logo" onclick="navigate('home')">Glow</button>
     <div class="header-actions">
+      <button class="icon-btn" title="المفضلة" onclick="navigate('wishlist')">♡<span class="badge" id="wishCount">0</span></button>
       <button class="icon-btn" title="السلة" onclick="openDrawer('cart')">🛍<span class="badge" id="cartCount">0</span></button>
       <button class="icon-btn" title="الإعدادات" onclick="openDrawer('settings')">⚙</button>
     </div>
@@ -481,76 +352,50 @@
 
   <!-- Cart Drawer -->
   <aside class="drawer" id="cartDrawer">
-    <div class="drawer-head">
-      <h3>سلة التسوق</h3>
-      <button onclick="closeDrawers()">✕</button>
-    </div>
+    <div class="drawer-head"><h3>سلة التسوق</h3><button onclick="closeDrawers()">✕</button></div>
     <div class="drawer-body" id="cartItems"></div>
     <div class="drawer-head" style="flex-direction: column; gap: 12px; align-items: stretch;">
-      <div style="display:flex; justify-content:space-between; font-weight:600;">
-        <span>المجموع</span>
-        <span id="cartTotal">0</span>
-      </div>
+      <div style="display:flex; justify-content:space-between; font-weight:600;"><span>المجموع</span><span id="cartTotal">0</span></div>
       <button class="btn-primary" onclick="closeDrawers(); navigate('checkout');">إتمام الطلب</button>
     </div>
   </aside>
 
   <!-- Settings Drawer -->
   <aside class="drawer" id="settingsDrawer">
-    <div class="drawer-head">
-      <h3>إعدادات Glow</h3>
-      <button onclick="closeDrawers()">✕</button>
-    </div>
+    <div class="drawer-head"><h3>إعدادات Glow</h3><button onclick="closeDrawers()">✕</button></div>
     <div class="drawer-body">
-      <div class="field">
-        <label>المظهر</label>
+      <div class="field"><label>المظهر</label>
         <select id="setTheme" onchange="updateSettings()">
           <option value="light">فاتح هادئ</option>
           <option value="dark">أسود فاخر</option>
         </select>
       </div>
-      <div class="field">
-        <label>اللون المميز</label>
+      <div class="field"><label>اللون المميز</label>
         <select id="setAccent" onchange="updateSettings()">
           <option value="rose">وردي Glow</option>
           <option value="berry">وردي داكن</option>
           <option value="gold">ذهبي مطفأ</option>
         </select>
       </div>
-      <div class="field">
-        <label>العملة</label>
+      <div class="field"><label>العملة</label>
         <select id="setCurrency" onchange="updateSettings()">
           <option value="IQD">دينار عراقي (IQD)</option>
           <option value="USD">دولار أمريكي (USD)</option>
         </select>
       </div>
-      <div class="field">
-        <label>حجم الخط</label>
+      <div class="field"><label>حجم الخط</label>
         <select id="setFontScale" onchange="updateSettings()">
           <option value="1">عادي</option>
           <option value="1.08">مريح للعين</option>
         </select>
       </div>
-      <div class="field">
-        <label>طريقة الطلب الافتراضية</label>
-        <select id="setOrderMethod" onchange="updateSettings()">
-          <option value="whatsapp">واتساب (07803517592)</option>
-          <option value="direct">إرسال مباشر من الموقع</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>رابط Webhook / Endpoint للطلبات المباشرة</label>
+      <div class="field"><label>رابط Webhook / Endpoint للطلبات المباشرة</label>
         <input id="setWebhook" type="url" placeholder="https://formspree.io/f/..." onchange="updateSettings()" />
       </div>
-
       <div style="border-top:1px solid var(--border); padding-top:14px; display:flex; flex-direction:column; gap:10px;">
-        <div class="field">
-          <label>دخول صاحب المتجر (رمز الإدارة)</label>
-          <input id="adminPinInput" type="password" placeholder="أدخل رمز الإدارة" />
-        </div>
+        <div class="field"><label>دخول صاحب المتجر (رمز الإدارة)</label><input id="adminPinInput" type="password" placeholder="أدخل رمز الإدارة" /></div>
         <button class="btn-secondary" onclick="unlockAdmin()">دخول لوحة المنتجات</button>
       </div>
-
       <button class="btn-secondary" onclick="resetSettings()">إعادة ضبط الإعدادات</button>
     </div>
   </aside>
@@ -559,7 +404,7 @@
   <section class="view active" id="view-home">
     <div class="split-hero">
       <div class="hero-panel">
-        <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1000&q=80">
+        <video autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1000&q=80">
           <source src="https://assets.mixkit.co/videos/preview/mixkit-perfume-bottle-on-a-table-42879-large.mp4" type="video/mp4" />
         </video>
         <div class="hero-scrim"></div>
@@ -569,13 +414,13 @@
         </div>
       </div>
       <div class="hero-panel">
-        <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=80">
-          <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-applying-cream-on-her-face-42882-large.mp4" type="video/mp4" />
+        <video autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1000&q=80">
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-dropper-dripping-serum-42894-large.mp4" type="video/mp4" />
         </video>
         <div class="hero-scrim"></div>
         <div class="hero-content">
           <h2>منتجات العناية</h2>
-          <button class="btn-outline" onclick="filterAndShop('care')">استكشف</button>
+          <button class="btn-outline" onclick="filterAndShop('face')">استكشف</button>
         </div>
       </div>
     </div>
@@ -608,10 +453,18 @@
     </div>
   </section>
 
+  <!-- Wishlist View -->
+  <section class="view" id="view-wishlist">
+    <div class="container">
+      <div class="section-head"><h1>المفضلة</h1></div>
+      <div class="grid" id="wishGrid"></div>
+    </div>
+  </section>
+
   <!-- Product Detail View -->
   <section class="view" id="view-product">
     <div class="container">
-      <button class="chip" style="margin-bottom: 22px;" onclick="navigate('shop')">← العودة للمتجر</button>
+      <button class="chip" style="margin-bottom: 20px;" onclick="navigate('shop')">← العودة للمتجر</button>
       <div class="product-layout" id="productDetail"></div>
     </div>
   </section>
@@ -623,22 +476,12 @@
       <div class="panel">
         <div id="checkoutSummary"></div>
         <div class="form-grid">
-          <div class="field">
-            <label>الاسم الكامل</label>
-            <input id="custName" type="text" placeholder="مثال: أحمد علي" />
-          </div>
-          <div class="field">
-            <label>رقم الهاتف</label>
-            <input id="custPhone" type="tel" placeholder="077..." />
-          </div>
+          <div class="field"><label>الاسم الكامل</label><input id="custName" type="text" placeholder="مثال: أحمد علي" /></div>
+          <div class="field"><label>رقم الهاتف</label><input id="custPhone" type="tel" placeholder="077..." /></div>
         </div>
-        <div class="field">
-          <label>العنوان التفصيلي</label>
-          <textarea id="custAddress" rows="3" placeholder="بغداد - ..."></textarea>
-        </div>
+        <div class="field"><label>العنوان التفصيلي</label><textarea id="custAddress" rows="3" placeholder="بغداد - ..."></textarea></div>
         <button class="btn-primary" onclick="submitOrder('whatsapp')">إرسال الطلب عبر واتساب (07803517592)</button>
         <button class="btn-secondary" onclick="submitOrder('direct')">إرسال مباشر لصاحب المتجر من الموقع</button>
-        <button class="btn-secondary" onclick="showToast('الدفع الإلكتروني يحتاج رابط بوابة أو سيرفر خلفي؛ استخدم واتساب أو الإرسال المباشر حالياً')">دفع إلكتروني (قريباً / ربط بوابة)</button>
         <div id="orderStatus" style="font-size: 0.9rem; color: var(--accent);"></div>
       </div>
     </div>
@@ -647,42 +490,19 @@
   <!-- Protected Admin View -->
   <section class="view" id="view-admin">
     <div class="container">
-      <div class="section-head">
-        <h1>إدارة منتجات Glow (خاص بالمالك)</h1>
-        <button class="chip" onclick="lockAdmin()">خروج وقفل الإدارة</button>
-      </div>
+      <div class="section-head"><h1>إدارة منتجات Glow (خاص بالمالك)</h1><button class="chip" onclick="lockAdmin()">خروج وقفل الإدارة</button></div>
       <div class="product-layout">
         <div class="panel">
           <div class="form-grid">
-            <div class="field">
-              <label>الماركة</label>
-              <input id="pBrand" type="text" placeholder="Dior" />
+            <div class="field"><label>الماركة</label><input id="pBrand" type="text" placeholder="Dior" /></div>
+            <div class="field"><label>اسم المنتج</label><input id="pName" type="text" placeholder="Miss Dior" /></div>
+            <div class="field"><label>القسم</label>
+              <select id="pCat"><option value="fragrance">عطور</option><option value="face">عناية بالوجه</option><option value="hair">عناية بالشعر</option></select>
             </div>
-            <div class="field">
-              <label>اسم المنتج</label>
-              <input id="pName" type="text" placeholder="Miss Dior" />
-            </div>
-            <div class="field">
-              <label>القسم</label>
-              <select id="pCat">
-                <option value="fragrance">عطور</option>
-                <option value="face">عناية بالوجه</option>
-                <option value="hair">عناية بالشعر</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>السعر (IQD)</label>
-              <input id="pPrice" type="number" placeholder="185000" />
-            </div>
+            <div class="field"><label>السعر (IQD)</label><input id="pPrice" type="number" placeholder="185000" /></div>
           </div>
-          <div class="field">
-            <label>وصف مختصر</label>
-            <textarea id="pDesc" rows="2" placeholder="منتج أصلي عالي الجودة"></textarea>
-          </div>
-          <div class="field">
-            <label>رفع صورة من الجهاز</label>
-            <input id="pFile" type="file" accept="image/*" onchange="previewUpload(event)" />
-          </div>
+          <div class="field"><label>وصف مختصر</label><textarea id="pDesc" rows="2" placeholder="منتج أصلي عالي الجودة"></textarea></div>
+          <div class="field"><label>رفع صورة من الجهاز</label><input id="pFile" type="file" accept="image/*" onchange="previewUpload(event)" /></div>
           <div class="preview-box"><img id="pPreview" alt="معاينة" /></div>
           <button class="btn-primary" onclick="addProduct()">حفظ المنتج في المتجر</button>
         </div>
@@ -699,6 +519,16 @@
     <div>بغداد - السيدية، شارع قطر الندى، مجاور علي باريس، باتجاه صعود جسر الجادرية</div>
     <div>إنستغرام: <a href="https://instagram.com/glow___offlcial" target="_blank">@glow___offlcial</a> · واتساب: 07803517592</div>
   </footer>
+
+  <nav class="mobile-nav">
+    <button data-nav="home" class="active" onclick="navigate('home')"><span class="m-icon">⌂</span>الرئيسية</button>
+    <button data-nav="shop" onclick="navigate('shop')"><span class="m-icon">◈</span>المتجر</button>
+    <button data-nav="wishlist" onclick="navigate('wishlist')"><span class="m-icon">♡</span>المفضلة</button>
+    <button onclick="openDrawer('cart')"><span class="m-icon">🛍</span>السلة</button>
+    <button onclick="openDrawer('settings')"><span class="m-icon">⚙</span>الإعدادات</button>
+  </nav>
+
+  <button id="toTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
   <div class="toast" id="toast"></div>
 
   <script>
@@ -706,71 +536,75 @@
     const ADMIN_PIN = "glow2026";
     const USD_RATE = 1320;
 
-    const IMG_PERFUME = "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80";
-    const IMG_FACE = "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80";
-    const IMG_HAIR = "https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=800&q=80";
+    const PERFUME_IMGS = [
+      "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=700&q=80"
+    ];
+    const FACE_IMGS = [
+      "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=80"
+    ];
+    const HAIR_IMGS = [
+      "https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=700&q=80"
+    ];
 
     function generateCatalog() {
       const brandsPerfume = ["Dior", "Chanel", "YSL", "Tom Ford", "Gucci", "Maison Francis Kurkdjian", "Parfums de Marly", "Creed", "Givenchy", "Armani"];
       const namesPerfume = ["Sauvage Elixir", "Miss Dior EDP", "Bleu de Chanel", "Libre Intense", "Oud Wood", "Flora Gorgeous", "Baccarat Rouge 540", "Delina Exclusif", "Aventus", "L'Interdit"];
       const brandsFace = ["La Roche-Posay", "Dior", "Estée Lauder", "Clarins", "Bioderma", "CeraVe", "Lancôme", "Clinique", "Kiehl's", "Shiseido"];
       const namesFace = ["Hydrating Serum", "Barrier Cream", "Gentle Cleanser", "UV Fluid SPF50", "Night Repair", "Eye Contour Gel", "Micellar Solution", "Vitamin C Essence", "Deep Mask", "Toning Lotion"];
-      const brandsHair = ["Kérastase", "Olaplex", "Moroccanoil", "Dyson Care", "Oribe", "Shu Uemura", "Davines", "Redken", "Living Proof", "Philip B"];
+      const brandsHair = ["Kérastase", "Olaplex", "Moroccanoil", "Oribe", "Shu Uemura", "Davines", "Redken", "Living Proof", "Philip B", "Briogeo"];
       const namesHair = ["Elixir Ultime Oil", "Bond Repair Shampoo", "Moisture Mask", "Scalp Serum", "Heat Shield Mist", "Volume Conditioner", "Shine Treatment", "Repair Leave-In", "Keratin Balm", "Smoothing Serum"];
 
       const list = [];
       let id = 1;
       for (let i = 0; i < 40; i++) {
-        list.push({ id: "p-" + id++, brand: brandsPerfume[i % 10], name: `${namesPerfume[i % 10]} ${i >= 10 ? "Edition " + (Math.floor(i / 10) + 1) : ""}`.trim(), cat: "fragrance", size: "100ml", priceIQD: 165000 + (i % 8) * 25000, desc: "عطر أصلي بتركيبة متوازنة وثبات طويل.", img: IMG_PERFUME });
+        list.push({ id: "p-" + id++, brand: brandsPerfume[i % 10], name: `${namesPerfume[i % 10]} ${i >= 10 ? "Ed." + (Math.floor(i / 10) + 1) : ""}`.trim(), cat: "fragrance", size: "100ml", priceIQD: 165000 + (i % 8) * 25000, desc: "عطر أصلي بتركيبة متوازنة وثبات طويل.", img: PERFUME_IMGS[i % PERFUME_IMGS.length] });
       }
       for (let i = 0; i < 36; i++) {
-        list.push({ id: "f-" + id++, brand: brandsFace[i % 10], name: `${namesFace[i % 10]} ${i >= 10 ? "Pro " + (Math.floor(i / 10) + 1) : ""}`.trim(), cat: "face", size: "50ml", priceIQD: 65000 + (i % 7) * 18000, desc: "منتج عناية بالوجه أصلي لترطيب وتوازن البشرة.", img: IMG_FACE });
+        list.push({ id: "f-" + id++, brand: brandsFace[i % 10], name: `${namesFace[i % 10]} ${i >= 10 ? "Pro " + (Math.floor(i / 10) + 1) : ""}`.trim(), cat: "face", size: "50ml", priceIQD: 65000 + (i % 7) * 18000, desc: "منتج عناية بالوجه أصلي لترطيب وتوازن البشرة.", img: FACE_IMGS[i % FACE_IMGS.length] });
       }
       for (let i = 0; i < 36; i++) {
-        list.push({ id: "h-" + id++, brand: brandsHair[i % 10], name: `${namesHair[i % 10]} ${i >= 10 ? "Care " + (Math.floor(i / 10) + 1) : ""}`.trim(), cat: "hair", size: "250ml", priceIQD: 55000 + (i % 7) * 16000, desc: "منتج عناية بالشعر أصلي لتغذية ولمعان صحي.", img: IMG_HAIR });
+        list.push({ id: "h-" + id++, brand: brandsHair[i % 10], name: `${namesHair[i % 10]} ${i >= 10 ? "Care " + (Math.floor(i / 10) + 1) : ""}`.trim(), cat: "hair", size: "250ml", priceIQD: 55000 + (i % 7) * 16000, desc: "منتج عناية بالشعر أصلي لتغذية ولمعان صحي.", img: HAIR_IMGS[i % HAIR_IMGS.length] });
       }
       return list;
     }
 
     const CATALOG = generateCatalog();
-    const DEFAULT_SETTINGS = { theme: "light", accent: "rose", currency: "IQD", fontScale: "1", orderMethod: "whatsapp", webhook: "" };
+    const DEFAULT_SETTINGS = { theme: "light", accent: "rose", currency: "IQD", fontScale: "1", webhook: "" };
     let customProducts = JSON.parse(localStorage.getItem("glow_custom_products") || "[]");
     let cart = JSON.parse(localStorage.getItem("glow_cart") || "[]");
+    let wishlist = JSON.parse(localStorage.getItem("glow_wishlist") || "[]");
     let settings = { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem("glow_settings") || "{}") };
     let isAdminUnlocked = false;
     let currentCat = "all";
     let uploadedImgData = "";
 
     const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("reveal");
-          revealObserver.unobserve(entry.target);
-        }
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("reveal"); revealObserver.unobserve(e.target); }
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0.06 });
 
-    function bindInteractiveMotion() {
-      document.querySelectorAll(".card").forEach((card, idx) => {
-        card.style.transitionDelay = `${Math.min((idx % 8) * 55, 320)}ms`;
-        revealObserver.observe(card);
-
-        card.addEventListener("mousemove", (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
-        });
-        card.addEventListener("mouseleave", () => {
-          card.style.transform = "";
-        });
-      });
+    function bindReveals() {
+      document.querySelectorAll(".card").forEach((c) => revealObserver.observe(c));
     }
 
     function allProducts() { return [...customProducts, ...CATALOG]; }
     function saveState() {
       localStorage.setItem("glow_custom_products", JSON.stringify(customProducts));
       localStorage.setItem("glow_cart", JSON.stringify(cart));
+      localStorage.setItem("glow_wishlist", JSON.stringify(wishlist));
       localStorage.setItem("glow_settings", JSON.stringify(settings));
     }
     function formatPrice(iqd) {
@@ -778,9 +612,8 @@
     }
     function showToast(msg) {
       const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2600);
+      el.textContent = msg; el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2300);
     }
 
     function applySettings() {
@@ -791,7 +624,6 @@
       document.getElementById("setAccent").value = settings.accent;
       document.getElementById("setCurrency").value = settings.currency;
       document.getElementById("setFontScale").value = settings.fontScale;
-      document.getElementById("setOrderMethod").value = settings.orderMethod;
       document.getElementById("setWebhook").value = settings.webhook;
     }
 
@@ -801,7 +633,6 @@
         accent: document.getElementById("setAccent").value,
         currency: document.getElementById("setCurrency").value,
         fontScale: document.getElementById("setFontScale").value,
-        orderMethod: document.getElementById("setOrderMethod").value,
         webhook: document.getElementById("setWebhook").value.trim()
       };
       saveState(); applySettings(); renderAll();
@@ -809,56 +640,57 @@
 
     function resetSettings() {
       settings = { ...DEFAULT_SETTINGS };
-      saveState(); applySettings(); renderAll();
-      showToast("تمت إعادة ضبط الإعدادات");
+      saveState(); applySettings(); renderAll(); showToast("تمت إعادة ضبط الإعدادات");
     }
 
     function unlockAdmin() {
       if (document.getElementById("adminPinInput").value.trim() !== ADMIN_PIN) return showToast("رمز الإدارة غير صحيح");
-      isAdminUnlocked = true;
-      document.getElementById("adminPinInput").value = "";
-      closeDrawers(); navigate("admin");
-      showToast("تم فتح لوحة الإدارة");
+      isAdminUnlocked = true; document.getElementById("adminPinInput").value = "";
+      closeDrawers(); navigate("admin"); showToast("تم فتح لوحة الإدارة");
     }
-
-    function lockAdmin() {
-      isAdminUnlocked = false;
-      navigate("home");
-      showToast("تم قفل لوحة الإدارة");
-    }
+    function lockAdmin() { isAdminUnlocked = false; navigate("home"); showToast("تم قفل لوحة الإدارة"); }
 
     function navigate(view) {
       if (view === "admin" && !isAdminUnlocked) { openDrawer("settings"); return showToast("أدخل رمز الإدارة أولاً"); }
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById("view-" + view).classList.add("active");
-      document.querySelectorAll(".nav-links button").forEach(b => b.classList.toggle("active", b.dataset.nav === view));
+      document.querySelectorAll("[data-nav]").forEach(b => b.classList.toggle("active", b.dataset.nav === view));
       document.getElementById("header").classList.toggle("solid", view !== "home");
       window.scrollTo({ top: 0, behavior: "smooth" });
       if (view === "checkout") renderCheckout();
+      if (view === "wishlist") renderWishlist();
       if (view === "admin") renderAdmin();
-      setTimeout(bindInteractiveMotion, 60);
+      setTimeout(bindReveals, 50);
     }
 
-    function filterAndShop(group) {
-      currentCat = group === "fragrance" ? "fragrance" : "face";
-      document.querySelectorAll("#categoryFilters .chip").forEach(c => c.classList.toggle("active", c.dataset.cat === currentCat));
+    function filterAndShop(cat) {
+      currentCat = cat;
+      document.querySelectorAll("#categoryFilters .chip").forEach(c => c.classList.toggle("active", c.dataset.cat === cat));
       navigate("shop"); renderShop();
     }
-
     function setCategory(cat) {
       currentCat = cat;
       document.querySelectorAll("#categoryFilters .chip").forEach(c => c.classList.toggle("active", c.dataset.cat === cat));
       renderShop();
     }
+    function catLabel(cat) { return cat === "fragrance" ? "عطور" : (cat === "face" ? "عناية بالوجه" : "عناية بالشعر"); }
 
-    function catLabel(cat) {
-      return cat === "fragrance" ? "عطور" : (cat === "face" ? "عناية بالوجه" : "عناية بالشعر");
+    function toggleWish(id, e) {
+      e.stopPropagation();
+      if (wishlist.includes(id)) { wishlist = wishlist.filter(x => x !== id); showToast("تمت الإزالة من المفضلة"); }
+      else { wishlist.push(id); showToast("تمت الإضافة للمفضلة"); }
+      saveState(); renderAll();
+      if (document.getElementById("view-wishlist").classList.contains("active")) renderWishlist();
     }
 
     function cardHTML(p) {
+      const liked = wishlist.includes(p.id);
       return `
         <article class="card">
-          <div class="card-media" onclick="openProduct('${p.id}')"><img src="${p.img}" alt="${p.name}" loading="lazy" /></div>
+          <div class="card-media" onclick="openProduct('${p.id}')">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" />
+            <button class="wish-btn ${liked ? 'active' : ''}" onclick="toggleWish('${p.id}', event)">${liked ? '♥' : '♡'}</button>
+          </div>
           <div class="card-body">
             <span class="brand">${p.brand}</span>
             <h3 class="title" onclick="openProduct('${p.id}')">${p.name}</h3>
@@ -874,7 +706,7 @@
       const items = allProducts();
       document.getElementById("totalCount").textContent = items.length;
       document.getElementById("homeGrid").innerHTML = items.slice(0, 8).map(cardHTML).join("");
-      bindInteractiveMotion();
+      bindReveals();
     }
 
     function renderShop() {
@@ -882,7 +714,15 @@
       const list = allProducts().filter(p => (currentCat === "all" || p.cat === currentCat) && (!q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)));
       document.getElementById("shopCount").textContent = list.length;
       document.getElementById("shopGrid").innerHTML = list.map(cardHTML).join("");
-      bindInteractiveMotion();
+      bindReveals();
+    }
+
+    function renderWishlist() {
+      const items = allProducts().filter(p => wishlist.includes(p.id));
+      document.getElementById("wishGrid").innerHTML = items.length
+        ? items.map(cardHTML).join("")
+        : "<p style='color:var(--muted)'>المفضلة فارغة حالياً.</p>";
+      bindReveals();
     }
 
     function openProduct(id) {
@@ -897,6 +737,7 @@
           <div class="price" style="font-size:1.25rem;">${formatPrice(p.priceIQD)}</div>
           <p>${p.desc}</p>
           <button class="btn-primary" onclick="addToCart('${p.id}')">أضف إلى السلة</button>
+          <button class="btn-secondary" onclick="toggleWish('${p.id}', event)">${wishlist.includes(p.id) ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'}</button>
         </div>
       `;
       navigate("product");
@@ -904,13 +745,10 @@
 
     function addToCart(id) {
       const existing = cart.find(i => i.id === id);
-      if (existing) existing.qty += 1;
-      else cart.push({ id, qty: 1 });
+      if (existing) existing.qty += 1; else cart.push({ id, qty: 1 });
       saveState(); renderCart();
       const badge = document.getElementById("cartCount");
-      badge.classList.remove("bump");
-      void badge.offsetWidth;
-      badge.classList.add("bump");
+      badge.classList.remove("bump"); void badge.offsetWidth; badge.classList.add("bump");
       showToast("تمت الإضافة للسلة");
     }
 
@@ -933,6 +771,7 @@
     function renderCart() {
       const items = allProducts();
       document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("wishCount").textContent = wishlist.length;
       document.getElementById("cartTotal").textContent = formatPrice(getCartTotal());
       const box = document.getElementById("cartItems");
       if (!cart.length) { box.innerHTML = "<p style='color:var(--muted)'>السلة فارغة حالياً.</p>"; return; }
@@ -945,11 +784,7 @@
             <div>
               <div style="font-weight:500;">${p.name}</div>
               <div style="font-size:0.84rem; color:var(--accent);">${formatPrice(p.priceIQD)}</div>
-              <div class="qty">
-                <button onclick="changeQty('${p.id}', -1)">-</button>
-                <span>${item.qty}</span>
-                <button onclick="changeQty('${p.id}', 1)">+</button>
-              </div>
+              <div class="qty"><button onclick="changeQty('${p.id}', -1)">-</button><span>${item.qty}</span><button onclick="changeQty('${p.id}', 1)">+</button></div>
             </div>
           </div>
         `;
@@ -987,10 +822,7 @@
         status.textContent = "تم فتح واتساب لتأكيد الطلب.";
         return;
       }
-      if (!settings.webhook) {
-        status.textContent = "أضف رابط Webhook / Formspree من الإعدادات لتفعيل الإرسال المباشر.";
-        return;
-      }
+      if (!settings.webhook) { status.textContent = "أضف رابط Webhook / Formspree من الإعدادات لتفعيل الإرسال المباشر."; return; }
       try {
         const res = await fetch(settings.webhook, {
           method: "POST", headers: { "Content-Type": "application/json" },
@@ -999,14 +831,11 @@
         if (!res.ok) throw new Error();
         status.textContent = "تم إرسال الطلب لصاحب المتجر بنجاح.";
         cart = []; saveState(); renderCart(); renderCheckout();
-      } catch {
-        status.textContent = "تعذر الإرسال المباشر؛ تحقق من رابط Webhook.";
-      }
+      } catch { status.textContent = "تعذر الإرسال المباشر؛ تحقق من رابط Webhook."; }
     }
 
     function previewUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
+      const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = () => { uploadedImgData = reader.result; document.getElementById("pPreview").src = uploadedImgData; };
       reader.readAsDataURL(file);
@@ -1020,45 +849,34 @@
       const priceIQD = Number(document.getElementById("pPrice").value || 0);
       const desc = document.getElementById("pDesc").value.trim() || "منتج أصلي من Glow.";
       if (!brand || !name || !priceIQD) return showToast("أدخل الماركة والاسم والسعر");
-      customProducts.unshift({ id: "c-" + Date.now(), brand, name, cat, size: "أصلي", priceIQD, desc, img: uploadedImgData || (cat === "fragrance" ? IMG_PERFUME : (cat === "face" ? IMG_FACE : IMG_HAIR)) });
-      uploadedImgData = "";
-      document.getElementById("pPreview").removeAttribute("src");
-      saveState(); renderAll(); renderAdmin();
-      showToast("تم حفظ المنتج");
+      customProducts.unshift({
+        id: "c-" + Date.now(), brand, name, cat, size: "أصلي", priceIQD, desc,
+        img: uploadedImgData || (cat === "fragrance" ? PERFUME_IMGS[0] : (cat === "face" ? FACE_IMGS[0] : HAIR_IMGS[0]))
+      });
+      uploadedImgData = ""; document.getElementById("pPreview").removeAttribute("src");
+      saveState(); renderAll(); renderAdmin(); showToast("تم حفظ المنتج");
     }
 
-    function deleteProduct(id) {
-      customProducts = customProducts.filter(p => p.id !== id);
-      saveState(); renderAll(); renderAdmin();
-    }
-
+    function deleteProduct(id) { customProducts = customProducts.filter(p => p.id !== id); saveState(); renderAll(); renderAdmin(); }
     function renderAdmin() {
       document.getElementById("adminList").innerHTML = customProducts.length
         ? customProducts.map(p => `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);"><span>${p.brand} — ${p.name}</span><button style="color:var(--accent);" onclick="deleteProduct('${p.id}')">حذف</button></div>`).join("")
         : "<p style='color:var(--muted)'>لا توجد منتجات مضافة يدوياً بعد.</p>";
     }
 
-    function openDrawer(type) {
-      closeDrawers();
-      document.getElementById("backdrop").classList.add("open");
-      document.getElementById(type + "Drawer").classList.add("open");
-    }
-    function closeDrawers() {
-      document.getElementById("backdrop").classList.remove("open");
-      document.querySelectorAll(".drawer").forEach(d => d.classList.remove("open"));
-    }
+    function openDrawer(type) { closeDrawers(); document.getElementById("backdrop").classList.add("open"); document.getElementById(type + "Drawer").classList.add("open"); }
+    function closeDrawers() { document.getElementById("backdrop").classList.remove("open"); document.querySelectorAll(".drawer").forEach(d => d.classList.remove("open")); }
     function renderAll() { renderHome(); renderShop(); renderCart(); }
 
     window.addEventListener("scroll", () => {
       const activeView = document.querySelector(".view.active")?.id;
       document.getElementById("header").classList.toggle("scrolled", window.scrollY > 40 || activeView !== "view-home");
+      document.getElementById("toTop").classList.toggle("show", window.scrollY > 360);
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       document.getElementById("scrollProgress").style.width = maxScroll > 0 ? `${(window.scrollY / maxScroll) * 100}%` : "0%";
     });
 
-    window.addEventListener("load", () => {
-      setTimeout(() => document.getElementById("preloader").classList.add("done"), 950);
-    });
+    window.addEventListener("load", () => { setTimeout(() => document.getElementById("preloader").classList.add("done"), 800); });
 
     applySettings();
     renderAll();
